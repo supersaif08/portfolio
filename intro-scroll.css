@@ -1,0 +1,1606 @@
+/* V3: fixed frame and scroll-linked horizontal hero to About transition. */
+:root {
+  --frame-top: 76px;
+  --frame-bottom: 42px;
+}
+body {
+  overflow-x: clip;
+  padding-bottom: var(--frame-bottom);
+}
+html[data-theme='original'] .nav,
+html[data-theme='original'] .nav.scrolled {
+  color: #fff;
+  background: linear-gradient(110deg, #a42613 0%, #e14a20 57%, #f76b33 100%);
+  border-color: #fff3;
+  backdrop-filter: none;
+}
+html:root[data-theme][data-theme='paperred'] .nav,
+html:root[data-theme][data-theme='paperred'] .nav.scrolled {
+  color: #191919;
+  background: #f2eee4;
+  border-color: #19191922;
+  backdrop-filter: none;
+}
+.hero-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  min-height: var(--frame-bottom);
+  backdrop-filter: none;
+}
+html[data-theme='original'] .hero-bottom {
+  color: #fff;
+  background: #5a2419;
+  border-top: 1px solid #fff2;
+}
+html:root[data-theme][data-theme='paperred'] .hero-bottom {
+  color: #191919;
+  background: #e7e1d4;
+  border-top: 1px solid #19191922;
+}
+.intro-story {
+  position: relative;
+}
+.intro-story.is-pinned {
+  height: 210svh;
+  --intro-exit: 0;
+  --copy-out: 0;
+  --hero-fade: 1;
+  --hero-decoration: 1;
+  --about-clip: 100%;
+  --about-in: 0;
+  --about-content: 0;
+}
+.intro-story.is-pinned .intro-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--paper);
+}
+.intro-story.is-pinned .hero {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+  z-index: 1;
+}
+.intro-story.is-pinned .hero-name {
+  transform: translateX(-50%);
+}
+.intro-story.is-pinned .hero .portrait {
+  transform: translateX(-50%)
+    translate3d(
+      calc(var(--pointer-x) * 13px + var(--intro-exit) * 100vw),
+      calc(var(--pointer-y) * 8px),
+      0
+    );
+  opacity: var(--hero-fade);
+  will-change: transform, opacity;
+}
+.intro-story.is-pinned .hero .hero-copy {
+  transform: translateX(calc(var(--copy-out) * 88vw));
+  opacity: var(--hero-fade);
+  will-change: transform, opacity;
+}
+.intro-story.is-pinned .hero .photo-compare {
+  transform: translateX(calc(var(--copy-out) * 28vw));
+  opacity: var(--hero-fade);
+}
+.intro-story.is-pinned .hero .plexus {
+  opacity: calc(0.9 * var(--hero-decoration));
+  will-change: opacity;
+}
+.intro-story.is-pinned .hero .hero-grid,
+.intro-story.is-pinned .hero .hero-orbit {
+  opacity: calc(0.3 * var(--hero-decoration));
+}
+html:root[data-theme][data-theme='paperred'] .intro-story.is-pinned .hero::before {
+  transform: translate(-50%, -50%) translateX(calc(var(--intro-exit) * 100vw));
+  opacity: var(--hero-fade);
+}
+.intro-story.is-pinned .hero-name .name-letter.is-erased {
+  visibility: hidden;
+}
+.intro-story.is-pinned .hero-name.is-backspacing .name-letter {
+  animation: none !important;
+  opacity: 1;
+}
+.intro-story.is-pinned .hero-name.is-backspacing .name-letter::after {
+  animation: none !important;
+  opacity: 0;
+}
+.intro-story.is-pinned .hero-name.is-backspacing .name-letter.is-current::after {
+  opacity: 1;
+}
+.intro-story.is-pinned .about {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  margin: 0;
+  padding: calc(var(--frame-top) + 30px) 5.3% calc(var(--frame-bottom) + 22px);
+  clip-path: inset(0 var(--about-clip) 0 0);
+  will-change: clip-path;
+  pointer-events: none;
+}
+.intro-story.is-pinned .about.is-ready {
+  pointer-events: auto;
+}
+.intro-story.is-pinned .about .section-meta {
+  margin-bottom: clamp(22px, 4vh, 47px);
+  opacity: var(--about-content);
+  transform: translateX(calc((1 - var(--about-content)) * -40px));
+}
+.intro-story.is-pinned .about-main {
+  gap: 5vw;
+  align-items: center;
+}
+.intro-story.is-pinned .about h2 {
+  font-size: clamp(72px, 9vw, 146px);
+}
+.intro-story.is-pinned .about-copy p {
+  font-size: clamp(16px, 1.55vw, 21px);
+  line-height: 1.48;
+  margin: 15px 0;
+}
+.intro-story.is-pinned .about .reveal {
+  opacity: var(--about-content);
+  transform: translateX(calc((1 - var(--about-content)) * -64px));
+  transition: none;
+}
+.intro-story.is-pinned .about .ticker {
+  margin-top: clamp(28px, 5vh, 60px);
+  padding: 14px 0;
+  opacity: var(--about-content);
+  transform: translateX(calc((1 - var(--about-content)) * -36px));
+}
+.intro-story.is-pinned .about .ticker span {
+  font-size: clamp(38px, 5vw, 74px);
+}
+.intro-story.is-pinned .about .ticker div {
+  animation-play-state: paused;
+}
+.intro-story.is-pinned .about.is-ready .ticker div {
+  animation-play-state: running;
+}
+@media (max-width: 900px) {
+  :root {
+    --frame-top: 67px;
+    --frame-bottom: 39px;
+  }
+}
+@media (max-width: 600px) {
+  :root {
+    --frame-top: 82px;
+    --frame-bottom: 34px;
+  }
+  .hero-bottom > span:last-child {
+    display: block;
+    font-size: 8px;
+  }
+  .hero-bottom {
+    padding: 9px 5%;
+    gap: 8px;
+  }
+  .hero-bottom > span:first-child {
+    font-size: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-story.is-pinned .intro-stage {
+    position: static;
+  }
+}
+
+.intro-story.is-pinned.has-scrolled .hero .portrait {
+  animation: none;
+}
+/* Reveal the background independently from the text so incoming words never get cropped. */
+html:root[data-theme] .intro-story.is-pinned .about {
+  background: transparent;
+  clip-path: none;
+  isolation: isolate;
+  will-change: auto;
+}
+.intro-story.is-pinned .about::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  clip-path: inset(0 var(--about-clip) 0 0);
+  will-change: clip-path;
+  pointer-events: none;
+}
+.intro-story.is-pinned .about .about-copy.reveal {
+  opacity: var(--about-detail, 0);
+  transform: translateX(calc((1 - var(--about-detail, 0)) * -48px));
+}
+.intro-story.is-pinned .about .ticker {
+  opacity: var(--about-detail, 0);
+  transform: translateX(calc((1 - var(--about-detail, 0)) * -36px));
+}
+
+/* Restore the integrated V2 chrome, while retaining its fixed position. */
+html[data-theme='original'] .nav {
+  background: transparent;
+  color: #fff;
+  border-color: #fff3;
+  backdrop-filter: none;
+}
+html[data-theme='original'] .nav.scrolled {
+  background: #f5f4eff2;
+  color: var(--ink);
+  border-color: #17171916;
+  backdrop-filter: blur(12px);
+}
+html[data-theme='original'].intro-frame-active .nav,
+html[data-theme='original'].intro-frame-active .nav.scrolled {
+  background: transparent;
+  color: #fff;
+  border-color: #fff3;
+  backdrop-filter: none;
+}
+html[data-theme='original'].intro-frame-active.intro-light-frame .nav,
+html[data-theme='original'].intro-frame-active.intro-light-frame .nav.scrolled {
+  background: transparent;
+  color: var(--ink);
+  border-color: #17171916;
+  backdrop-filter: none;
+}
+html:root[data-theme][data-theme='paperred'] .nav {
+  background: transparent;
+  color: #191919;
+  border-color: #19191922;
+  backdrop-filter: none;
+}
+html:root[data-theme][data-theme='paperred'] .nav.scrolled {
+  background: #f2eee4ed;
+  color: #191919;
+  border-color: #19191922;
+  backdrop-filter: blur(10px);
+}
+html:root[data-theme][data-theme='paperred'].intro-frame-active .nav,
+html:root[data-theme][data-theme='paperred'].intro-frame-active .nav.scrolled {
+  background: transparent;
+  backdrop-filter: none;
+}
+html[data-theme='original'] .hero-bottom {
+  background: #2a100b6b;
+  color: #fff;
+  border-top: none;
+  backdrop-filter: blur(6px);
+}
+html:root[data-theme][data-theme='paperred'] .hero-bottom {
+  background: #e7e1d4d9;
+  color: #191919;
+  border-top: 1px solid #19191915;
+  backdrop-filter: blur(6px);
+}
+/* Each headline element leaves separately; incoming content rises within the frame. */
+.intro-story.is-pinned .hero .hero-copy {
+  transform: none;
+  opacity: 1;
+  will-change: auto;
+}
+.intro-story.is-pinned .hero .hero-copy > .kicker {
+  transform: translate3d(calc(var(--kicker-out, 0) * -55vw), 0, 0);
+  opacity: var(--kicker-fade, 1);
+  will-change: transform, opacity;
+}
+.intro-story.is-pinned .hero .hero-copy > h1,
+.intro-story.is-pinned .hero .hero-copy > p,
+.intro-story.is-pinned .hero .hero-copy > .hero-cta {
+  transform: translate3d(calc(var(--copy-out) * 88vw), 0, 0);
+  opacity: var(--hero-fade);
+  will-change: transform, opacity;
+}
+.intro-story.is-pinned .about::before {
+  clip-path: none;
+  opacity: var(--about-in, 0);
+  will-change: opacity;
+}
+.intro-story.is-pinned .about .section-meta {
+  transform: translate3d(0, calc((1 - var(--about-content)) * 65px), 0);
+}
+.intro-story.is-pinned .about .reveal {
+  transform: translate3d(0, calc((1 - var(--about-content)) * 130px), 0);
+}
+.intro-story.is-pinned .about .about-copy.reveal {
+  transform: translate3d(0, calc((1 - var(--about-detail, 0)) * 110px), 0);
+}
+.intro-story.is-pinned .about .ticker {
+  transform: translate3d(0, calc((1 - var(--about-detail, 0)) * 80px), 0);
+}
+
+/* Diagram-matched transition: left block out, portrait right, next page up. */
+.intro-story.is-pinned .hero .hero-copy {
+  transform: translate3d(calc(var(--copy-out) * -70vw), 0, 0);
+  opacity: var(--left-fade, 1);
+  will-change: transform, opacity;
+}
+.intro-story.is-pinned .hero .hero-copy > .kicker,
+.intro-story.is-pinned .hero .hero-copy > h1,
+.intro-story.is-pinned .hero .hero-copy > p,
+.intro-story.is-pinned .hero .hero-copy > .hero-cta {
+  transform: none;
+  opacity: 1;
+  will-change: auto;
+}
+html:root[data-theme] .intro-story.is-pinned .about {
+  background: var(--paper);
+  transform: translate3d(0, calc((1 - var(--about-in, 0)) * 100svh), 0);
+  clip-path: none;
+  will-change: transform;
+  isolation: isolate;
+}
+.intro-story.is-pinned .about::before {
+  display: none;
+}
+.intro-story.is-pinned .about .section-meta,
+.intro-story.is-pinned .about .reveal,
+.intro-story.is-pinned .about .about-copy.reveal,
+.intro-story.is-pinned .about .ticker {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Chapter 02 uses a related, not identical, colour family in each selected theme. */
+html:root[data-theme][data-theme='original'] .intro-story .about {
+  background:
+    radial-gradient(ellipse at 83% 18%, #c15b39 0%, transparent 50%),
+    linear-gradient(132deg, #8e2c1c 0%, #a83e27 55%, #ad432a 100%);
+  color: #fff5e7;
+}
+html:root[data-theme][data-theme='original'] .intro-story .about h2 {
+  color: #fff5e7;
+}
+html:root[data-theme][data-theme='original'] .intro-story .about h2 span {
+  color: #ffd0a0;
+}
+html:root[data-theme][data-theme='original'] .intro-story .about .about-copy p {
+  color: #fff9ef;
+}
+html:root[data-theme][data-theme='original'] .intro-story .about .tiny-label {
+  color: #ffd0a0;
+}
+html:root[data-theme][data-theme='original'] .intro-story .about .ticker {
+  border-color: #fff5e746;
+}
+html:root[data-theme][data-theme='original'] .intro-story .about .ticker span {
+  color: #fff5e72b;
+}
+html:root[data-theme][data-theme='original'] .intro-story .about .ticker b {
+  color: #ffd0a0;
+}
+html[data-theme='original'].intro-frame-active.intro-light-frame .nav,
+html[data-theme='original'].intro-frame-active.intro-light-frame .nav.scrolled {
+  color: #fff;
+  border-color: #fff3;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story .about {
+  background:
+    radial-gradient(ellipse at 75% 25%, #faf1e2 0%, transparent 58%),
+    linear-gradient(135deg, #e4d6c1 0%, #f2e5d4 58%, #eddcc7 100%);
+  color: #26211d;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story .about h2 {
+  color: #26211d;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story .about h2 span {
+  color: #b23f25;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story .about .about-copy p {
+  color: #49392e;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story .about .tiny-label {
+  color: #a73a23;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story .about .ticker {
+  border-color: #26211d2b;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story .about .ticker span {
+  color: #26211d17;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story .about .ticker b {
+  color: #b23f25;
+}
+
+/* Continuous transparent About: the animated hero backdrop remains visible. */
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .about,
+html:root[data-theme][data-theme='paperred'] .intro-story.is-pinned .about {
+  background: transparent;
+}
+.intro-story.is-pinned .intro-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--about-in, 0);
+  will-change: opacity;
+}
+html[data-theme='original'] .intro-story.is-pinned .intro-stage::after {
+  background: linear-gradient(105deg, rgba(80, 19, 5, 0.08), rgba(80, 19, 5, 0.36));
+}
+html[data-theme='paperred'] .intro-story.is-pinned .intro-stage::after {
+  background: linear-gradient(120deg, rgba(173, 122, 73, 0.025), rgba(173, 122, 73, 0.1));
+}
+html:root[data-theme][data-theme='original'] .intro-story .about .about-copy p {
+  color: #fffaf2;
+  text-shadow: 0 1px 8px #4220125c;
+}
+html:root[data-theme][data-theme='original'] .intro-story:not(.is-pinned) {
+  background: linear-gradient(132deg, #9e240f 0%, #b74728 55%, #c4532f 100%);
+}
+html:root[data-theme][data-theme='paperred'] .intro-story:not(.is-pinned) {
+  background: #f2eee4;
+}
+html:root[data-theme][data-theme='original'] .intro-story:not(.is-pinned) .about,
+html:root[data-theme][data-theme='paperred'] .intro-story:not(.is-pinned) .about {
+  background: transparent;
+}
+
+/* Chapter 02: scroll-synchronised typography and staggered editorial details. */
+html:root[data-theme][data-theme='original'] .intro-story .about {
+  --about-accent: #ffd0a0;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story .about {
+  --about-accent: #b23f25;
+}
+.about-heading .about-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.07em 0 0.23em;
+  margin: -0.07em 0 -0.23em;
+  color: inherit !important;
+}
+.about-heading .about-line .about-word {
+  display: block;
+  color: inherit !important;
+}
+.about-heading .about-line.about-line-accent {
+  color: var(--about-accent, #e74c24) !important;
+}
+.intro-story.is-pinned .about .about-heading .about-word {
+  transform: translate3d(0, calc((1 - var(--reveal-step)) * 115%), 0);
+  opacity: var(--reveal-step);
+  will-change: transform, opacity;
+}
+.intro-story.is-pinned .about .about-copy > .tiny-label {
+  opacity: var(--about-label, 0);
+  transform: translate3d(
+    calc((1 - var(--about-label, 0)) * 22px),
+    calc((1 - var(--about-label, 0)) * 24px),
+    0
+  );
+}
+.intro-story.is-pinned .about .about-copy > p:nth-of-type(1) {
+  opacity: var(--about-p-one, 0);
+  transform: translate3d(0, calc((1 - var(--about-p-one, 0)) * 42px), 0);
+}
+.intro-story.is-pinned .about .about-copy > p:nth-of-type(2) {
+  opacity: var(--about-p-two, 0);
+  transform: translate3d(0, calc((1 - var(--about-p-two, 0)) * 42px), 0);
+}
+.intro-story.is-pinned .about .about-copy > .text-link {
+  opacity: var(--about-link, 0);
+  transform: translate3d(0, calc((1 - var(--about-link, 0)) * 32px), 0);
+}
+.intro-story.is-pinned .about .ticker {
+  opacity: var(--about-ticker, 0);
+  transform: translate3d(0, calc((1 - var(--about-ticker, 0)) * 52px), 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-heading .about-word {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* About typing: reserve final text geometry while revealing characters. */
+.about-typing .typing-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.about-typing .typed-char {
+  position: relative;
+  visibility: hidden;
+  color: inherit !important;
+}
+.about-typing .typed-char.is-typed {
+  visibility: visible;
+}
+.about-typing .heading-char {
+  display: inline-block;
+  line-height: 0.8;
+  vertical-align: baseline;
+  letter-spacing: -0.035em;
+}
+.about-typing .heading-char.is-type-cursor::after {
+  content: '';
+  position: absolute;
+  left: var(--about-caret-left, calc(100% + 0.065em));
+  top: 0.068em;
+  height: 0.715em;
+  width: 0.023em;
+  min-width: 2px;
+  background: currentColor;
+}
+.about-typing .about-line {
+  overflow: visible;
+}
+.about-typing .about-copy {
+  font-family: inherit;
+}
+.about-typing .about-copy p {
+  font-family: inherit;
+  font-size: clamp(17px, 1.6vw, 22px);
+  line-height: 1.56;
+}
+.about-typing .about-copy .tiny-label,
+.about-typing .about-copy .text-link {
+  font-family: inherit;
+}
+.about-typing .terminal-char.is-type-cursor::after {
+  content: '_';
+  position: absolute;
+  left: calc(100% + 0.045em);
+  bottom: -1px;
+  line-height: 1;
+  color: currentColor;
+  animation: terminal-blink 0.85s step-end infinite;
+  pointer-events: none;
+}
+@keyframes terminal-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.intro-story.is-pinned .about.about-typing .about-word,
+.intro-story.is-pinned .about.about-typing .about-copy > .tiny-label,
+.intro-story.is-pinned .about.about-typing .about-copy > p,
+.intro-story.is-pinned .about.about-typing .about-copy > .text-link {
+  transform: none;
+  opacity: 1;
+}
+.intro-story.is-pinned .about.about-typing .about-copy p {
+  font-size: clamp(16px, 1.55vw, 21px);
+  line-height: 1.48;
+}
+.about-typing .about-copy > .text-link[tabindex='-1'] {
+  pointer-events: none;
+  border-color: transparent;
+}
+.ticker .ticker-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 0;
+  animation: seamless-ticker var(--ticker-duration, 70s) linear infinite;
+  will-change: transform;
+}
+.ticker .ticker-copy {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  animation: none !important;
+  transform: none !important;
+}
+@keyframes seamless-ticker {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-typing .typed-char {
+    visibility: visible;
+  }
+  .about-typing .is-type-cursor::after {
+    display: none !important;
+  }
+  .ticker .ticker-track {
+    animation: none !important;
+  }
+}
+
+/* Typed characters must be inline, not individual flex items with gaps. */
+.about-typing .about-copy > .tiny-label {
+  display: block;
+  letter-spacing: 0.1em;
+  gap: 0;
+}
+.about-typing .about-copy > .text-link {
+  display: inline-block;
+  letter-spacing: 0;
+  gap: 0;
+  white-space: nowrap;
+}
+.about-typing .about-copy > .text-link .terminal-char:last-child {
+  margin-left: 9px;
+}
+/* Education and professional experience replace the old project gallery. */
+.journey {
+  background: #f8f5ef;
+  color: #171719;
+  padding-top: 95px;
+  padding-bottom: 100px;
+}
+html:root[data-theme][data-theme='paperred'] .journey {
+  background: #f2eee4;
+}
+.journey-heading {
+  margin-bottom: 65px;
+}
+.journey-heading h2 {
+  font-size: clamp(64px, 7.8vw, 126px);
+  line-height: 0.88;
+  letter-spacing: -0.072em;
+}
+.journey-heading p {
+  max-width: 300px;
+}
+.journey-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
+  gap: clamp(35px, 6vw, 100px);
+}
+.journey-column-label {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.journey-column-label span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--orange);
+}
+.journey-column-label h3 {
+  font-size: clamp(25px, 3.25vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  margin: 0;
+  font-weight: 800;
+}
+.journey-list {
+  border-top: 1px solid #17171936;
+}
+.journey-entry {
+  border-bottom: 1px solid #17171936;
+  padding: 25px 0 29px;
+}
+.journey-entry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.journey-date {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--orange);
+}
+.journey-entry h4 {
+  font-size: clamp(25px, 2.7vw, 39px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  margin: 13px 0 6px;
+}
+.journey-organisation {
+  font-size: clamp(15px, 1.25vw, 19px);
+  line-height: 1.4;
+  color: #484443;
+  font-weight: 650;
+  margin: 0;
+}
+.journey-details {
+  padding-left: 19px;
+  margin: 17px 0 0;
+  display: grid;
+  gap: 9px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #55504e;
+}
+.journey-details li::marker {
+  color: var(--orange);
+}
+.journey-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: #376c4a;
+  white-space: nowrap;
+}
+.journey-current i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3c8051;
+  box-shadow: 0 0 0 4px #3c805117;
+}
+html:root[data-theme][data-theme='original'] .intro-story .about .ticker span {
+  color: #49150b4d;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story .about .ticker span {
+  color: #26211d33;
+}
+@media (max-width: 900px) {
+  .journey {
+    padding-top: 65px;
+    padding-bottom: 75px;
+  }
+  .journey-grid {
+    gap: 45px;
+  }
+  .journey-heading {
+    margin-bottom: 42px;
+  }
+  .journey-heading h2 {
+    font-size: clamp(60px, 9vw, 90px);
+  }
+}
+@media (max-width: 700px) {
+  .journey-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .journey-heading h2 {
+    font-size: clamp(46px, 10vw, 64px);
+  }
+  .journey-heading {
+    margin-bottom: 38px;
+  }
+  .journey-entry {
+    padding: 22px 0;
+  }
+  .journey-details {
+    font-size: 15px;
+  }
+  .journey-entry h4 {
+    font-size: 29px;
+  }
+}
+
+/* Compact one-frame chapter on desktop; smaller screens can flow naturally. */
+@media (min-width: 1000px) and (min-height: 680px) {
+  .journey {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: calc(var(--frame-top) + 17px) 5.3% calc(var(--frame-bottom) + 17px);
+    scroll-margin-top: 0;
+  }
+  .journey .section-meta {
+    margin-bottom: clamp(14px, 2.4vh, 24px);
+    padding-top: 12px;
+  }
+  .journey-heading {
+    margin-bottom: clamp(22px, 3.6vh, 38px);
+    align-items: flex-end;
+  }
+  .journey-heading h2 {
+    font-size: clamp(44px, min(5.2vw, 7.3vh), 88px);
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+  }
+  .journey-heading p {
+    font-size: clamp(14px, 1.8vh, 18px);
+    line-height: 1.4;
+    max-width: 260px;
+  }
+  .journey-grid {
+    gap: clamp(36px, 6vw, 100px);
+  }
+  .journey-column-label {
+    margin-bottom: 10px;
+  }
+  .journey-column-label h3 {
+    font-size: clamp(24px, 3.6vh, 35px);
+  }
+  .journey-entry {
+    padding: clamp(12px, 1.8vh, 20px) 0;
+  }
+  .journey-date {
+    font-size: 11px;
+  }
+  .journey-entry h4 {
+    font-size: clamp(23px, 3.6vh, 33px);
+    margin: 8px 0 5px;
+    letter-spacing: -0.04em;
+  }
+  .journey-organisation {
+    font-size: clamp(14px, 1.9vh, 17px);
+  }
+  .journey-details {
+    font-size: clamp(13px, 1.8vh, 16px);
+    gap: 5px;
+    line-height: 1.42;
+    margin-top: 10px;
+    padding-left: 16px;
+  }
+}
+
+/* V4: keep Experience inside the same transparent, pinned scene. */
+.intro-story.is-pinned {
+  height: 320svh;
+  --journey-in: 0;
+  --about-out: 0;
+  --about-out-fade: 1;
+  --journey-title: 0;
+  --journey-columns: 0;
+}
+.intro-story.is-pinned .about .about-heading.reveal {
+  transform: translate3d(calc(var(--about-out) * -76vw), 0, 0);
+  opacity: var(--about-out-fade);
+  will-change: transform, opacity;
+}
+.intro-story.is-pinned .about .about-copy.reveal {
+  transform: translate3d(calc(var(--about-out) * 76vw), 0, 0);
+  opacity: var(--about-out-fade);
+  will-change: transform, opacity;
+}
+.intro-story.is-pinned .about .section-meta {
+  transform: translate3d(0, calc(var(--about-out) * -65px), 0);
+  opacity: var(--about-out-fade);
+}
+.intro-story.is-pinned .about .ticker {
+  transform: translate3d(0, calc(var(--about-out) * 180px), 0);
+  opacity: calc(var(--about-ticker, 1) * var(--about-out-fade));
+}
+html:root[data-theme] .intro-story.is-pinned .journey {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+  transform: translate3d(0, calc((1 - var(--journey-in)) * 100svh), 0);
+  will-change: transform;
+}
+.intro-story.is-pinned .journey.is-ready {
+  pointer-events: auto;
+}
+.intro-story.is-pinned .journey .section-meta {
+  opacity: var(--journey-title);
+  transform: translate3d(0, calc((1 - var(--journey-title)) * 35px), 0);
+}
+.intro-story.is-pinned .journey .journey-heading.reveal {
+  opacity: var(--journey-title);
+  transform: translate3d(0, calc((1 - var(--journey-title)) * 72px), 0);
+  transition: none;
+}
+.intro-story.is-pinned .journey .journey-column {
+  --side: -1;
+}
+.intro-story.is-pinned .journey .journey-column:nth-child(2) {
+  --side: 1;
+}
+.intro-story.is-pinned .journey .journey-column-label {
+  opacity: var(--journey-columns);
+  transform: translate3d(calc((1 - var(--journey-columns)) * var(--side) * 58px), 0, 0);
+}
+.intro-story.is-pinned .journey .journey-list {
+  position: relative;
+  border-top-color: transparent;
+}
+.intro-story.is-pinned .journey .journey-list::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.34;
+  transform: scaleX(var(--journey-columns));
+  transform-origin: left;
+}
+.intro-story.is-pinned .journey .journey-column:nth-child(2) .journey-list::before {
+  transform-origin: right;
+}
+.intro-story.is-pinned .journey .journey-entry.reveal {
+  --entry-step: var(--journey-first, 0);
+  opacity: var(--entry-step);
+  transform: translate3d(
+    calc((1 - var(--entry-step)) * var(--side) * 64px),
+    calc((1 - var(--entry-step)) * 20px),
+    0
+  );
+  transition: none;
+}
+.intro-story.is-pinned .journey .journey-entry.reveal:nth-child(2) {
+  --entry-step: var(--journey-second, 0);
+}
+.intro-story.is-pinned .journey .journey-column:nth-child(2) .journey-entry.reveal {
+  --entry-step: var(--journey-work-first, 0);
+}
+.intro-story.is-pinned .journey .journey-column:nth-child(2) .journey-entry.reveal:nth-child(2) {
+  --entry-step: var(--journey-work-second, 0);
+}
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .journey {
+  color: #fff5e7;
+}
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .journey h2 span {
+  color: #ffd0a0;
+}
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .journey .journey-heading p,
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .journey .journey-details {
+  color: #fffaf2;
+}
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .journey .journey-organisation {
+  color: #ffe6ce;
+}
+html:root[data-theme][data-theme='original']
+  .intro-story.is-pinned
+  .journey
+  .journey-column-label
+  span,
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .journey .journey-date,
+html:root[data-theme][data-theme='original']
+  .intro-story.is-pinned
+  .journey
+  .journey-details
+  li::marker {
+  color: #ffd0a0;
+}
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .journey .journey-entry {
+  border-bottom-color: #fff5e73b;
+}
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .journey .journey-current {
+  color: #e0ffe8;
+}
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .journey .journey-current i {
+  background: #b8ecc5;
+  box-shadow: 0 0 0 4px #b8ecc525;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story.is-pinned .journey {
+  color: #26211d;
+}
+html:root[data-theme][data-theme='paperred']
+  .intro-story.is-pinned
+  .journey
+  .journey-column-label
+  span,
+html:root[data-theme][data-theme='paperred'] .intro-story.is-pinned .journey .journey-date {
+  color: #b23f25;
+}
+
+/* Diagram: erase both text columns in place; ticker floats up and vanishes. */
+.intro-story.is-pinned .about .about-heading.reveal,
+.intro-story.is-pinned .about .about-copy.reveal {
+  transform: none;
+  opacity: 1;
+  will-change: auto;
+}
+.intro-story.is-pinned .about .ticker {
+  transform: translate3d(0, calc(var(--ticker-exit, 0) * -150px), 0);
+  opacity: calc(var(--about-ticker, 1) * var(--ticker-exit-fade, 1));
+  will-change: transform, opacity;
+}
+.intro-story.is-pinned .about.is-backspacing .ticker-track {
+  animation-play-state: running;
+}
+.about-typing.is-backspacing:not(.is-text-erased) .about-copy > .text-link[tabindex='-1'] {
+  border-color: currentColor;
+}
+.about-typing.is-text-erased .about-copy > .text-link {
+  border-color: transparent !important;
+}
+
+/* Chapter 04: the timeline separates laterally; the toolkit rises in the same frame. */
+.intro-story.is-pinned.has-skills {
+  height: 430svh;
+  --journey-exit: 0;
+  --journey-exit-fade: 1;
+  --journey-heading-exit: 0;
+  --journey-heading-fade: 1;
+  --skills-in: 0;
+  --skills-title: 0;
+}
+.intro-story.is-pinned.has-skills .journey .journey-column {
+  opacity: var(--journey-exit-fade);
+  transform: translate3d(calc(var(--journey-exit) * var(--side) * 65vw), 0, 0);
+  will-change: transform, opacity;
+}
+.intro-story.is-pinned.has-skills .journey .section-meta {
+  opacity: calc(var(--journey-title) * var(--journey-heading-fade));
+  transform: translate3d(
+    0,
+    calc((1 - var(--journey-title)) * 35px - var(--journey-heading-exit) * 80px),
+    0
+  );
+}
+.intro-story.is-pinned.has-skills .journey .journey-heading.reveal {
+  opacity: calc(var(--journey-title) * var(--journey-heading-fade));
+  transform: translate3d(
+    0,
+    calc((1 - var(--journey-title)) * 72px - var(--journey-heading-exit) * 105px),
+    0
+  );
+}
+html:root[data-theme] .intro-story.is-pinned .skills {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--frame-top) + 17px) 5.3% calc(var(--frame-bottom) + 17px);
+  pointer-events: none;
+  transform: translate3d(0, calc((1 - var(--skills-in)) * 100svh), 0);
+  will-change: transform;
+}
+.intro-story.is-pinned .skills.is-ready {
+  pointer-events: auto;
+}
+.intro-story.is-pinned .skills .section-meta {
+  margin-bottom: clamp(12px, 2.1vh, 24px);
+  padding-top: 12px;
+  opacity: var(--skills-title);
+  transform: translateY(calc((1 - var(--skills-title)) * 30px));
+}
+.intro-story.is-pinned .skills .skills-heading.reveal {
+  margin-bottom: clamp(18px, 3vh, 28px);
+  opacity: var(--skills-title);
+  transform: translateY(calc((1 - var(--skills-title)) * 60px));
+  transition: none;
+}
+.intro-story.is-pinned .skills h2 {
+  font-size: clamp(49px, min(6.2vw, 9.6vh), 100px);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+.intro-story.is-pinned .skills-heading p {
+  font-size: clamp(14px, 1.9vh, 18px);
+  max-width: 300px;
+}
+.intro-story.is-pinned .skills .skill-list {
+  border-top-color: transparent;
+  position: relative;
+}
+.intro-story.is-pinned .skills .skill-list::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.3;
+  transform: scaleX(var(--skills-first, 0));
+  transform-origin: left;
+}
+.intro-story.is-pinned .skills .skill.reveal {
+  --skill-step: var(--skills-first, 0);
+  opacity: var(--skill-step);
+  transform: translateY(calc((1 - var(--skill-step)) * 42px));
+  transition: none;
+  padding-bottom: 5px;
+}
+.intro-story.is-pinned .skills .skill.reveal:nth-of-type(2) {
+  --skill-step: var(--skills-second, 0);
+}
+.intro-story.is-pinned .skills .skill.reveal:nth-of-type(3) {
+  --skill-step: var(--skills-third, 0);
+}
+.intro-story.is-pinned .skills .skill summary {
+  padding: clamp(12px, 2vh, 20px) 0;
+}
+.intro-story.is-pinned .skills .skill summary h3 {
+  font-size: clamp(25px, 4.4vh, 42px);
+}
+.intro-story.is-pinned .skills .skill-body {
+  padding-bottom: 10px;
+}
+.intro-story.is-pinned .skills .skill-body p {
+  font-size: clamp(13px, 1.9vh, 16px);
+  margin: 0 0 9px;
+}
+.intro-story.is-pinned .skills .tags {
+  gap: 7px;
+}
+.intro-story.is-pinned .skills .tags span {
+  padding: 5px 11px;
+  font-size: 12px;
+}
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .skills {
+  color: #fff5e7;
+}
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .skills h2 span,
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .skills summary > span {
+  color: #ffd0a0;
+}
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .skills .skill-body,
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .skills .skills-heading p {
+  color: #fffaf2;
+}
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .skills .skill {
+  border-color: #fff5e73b;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story.is-pinned .skills {
+  color: #26211d;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story.is-pinned .skills h2 span,
+html:root[data-theme][data-theme='paperred'] .intro-story.is-pinned .skills summary > span {
+  color: #b23f25;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story.is-pinned .skills .skill-body,
+html:root[data-theme][data-theme='paperred'] .intro-story.is-pinned .skills .skills-heading p {
+  color: #49392e;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story.is-pinned .skills .skill {
+  border-color: #26211d36;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story.is-pinned .skills summary i::before,
+html:root[data-theme][data-theme='paperred'] .intro-story.is-pinned .skills summary i::after {
+  background: #26211d;
+}
+/* Reintroduce the original dark toolkit design without moving the viewport. */
+html[data-theme='original'] .intro-story.is-pinned.has-skills .intro-stage::after {
+  background:
+    linear-gradient(
+      rgba(28, 27, 30, var(--skills-darkness, 0)),
+      rgba(28, 27, 30, var(--skills-darkness, 0))
+    ),
+    linear-gradient(105deg, rgba(80, 19, 5, 0.08), rgba(80, 19, 5, 0.36));
+}
+html[data-theme='paperred'] .intro-story.is-pinned.has-skills .intro-stage::after {
+  background:
+    linear-gradient(
+      rgba(36, 33, 30, var(--skills-darkness, 0)),
+      rgba(36, 33, 30, var(--skills-darkness, 0))
+    ),
+    linear-gradient(120deg, rgba(173, 122, 73, 0.025), rgba(173, 122, 73, 0.1));
+}
+html:root[data-theme] .intro-story.is-pinned .skills.is-ready {
+  pointer-events: auto;
+}
+html:root[data-theme] .intro-story.is-pinned .skills .skill summary {
+  cursor: pointer;
+  position: relative;
+  pointer-events: auto;
+}
+html:root[data-theme] .intro-story.is-pinned .skills .skill summary i {
+  pointer-events: none;
+}
+html:root[data-theme] .intro-story.is-pinned .skills .skill-list::before {
+  pointer-events: none;
+}
+html:root[data-theme] .intro-story.is-pinned .skills {
+  color: #fff;
+}
+html:root[data-theme] .intro-story.is-pinned .skills h2 {
+  font-size: clamp(54px, min(8.5vw, 10.8vh), 115px);
+  line-height: 0.85;
+  letter-spacing: -0.075em;
+}
+html:root[data-theme] .intro-story.is-pinned .skills .skill summary h3 {
+  font-size: clamp(27px, 5vh, 48px);
+  letter-spacing: -0.055em;
+}
+html:root[data-theme] .intro-story.is-pinned .skills .tags span {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+html:root[data-theme][data-theme] .intro-story.is-pinned .skills .skills-heading p,
+html:root[data-theme][data-theme] .intro-story.is-pinned .skills .skill-body {
+  color: #c9c5c6;
+}
+html:root[data-theme][data-theme] .intro-story.is-pinned .skills .skill {
+  border-color: #ffffff32;
+}
+html:root[data-theme][data-theme] .intro-story.is-pinned .skills summary i::before,
+html:root[data-theme][data-theme] .intro-story.is-pinned .skills summary i::after {
+  background: #fff;
+}
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .skills h2 span,
+html:root[data-theme][data-theme='original'] .intro-story.is-pinned .skills summary > span {
+  color: #f17d54;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story.is-pinned .skills {
+  color: #fff;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story.is-pinned .skills h2 span,
+html:root[data-theme][data-theme='paperred'] .intro-story.is-pinned .skills summary > span {
+  color: var(--pale);
+}
+html:root[data-theme].intro-frame-active.intro-skills-frame .nav,
+html:root[data-theme].intro-frame-active.intro-skills-frame .nav.scrolled {
+  color: #fff;
+  background: transparent;
+  border-color: #fff2;
+}
+html:root[data-theme].intro-frame-active.intro-skills-frame .hero-bottom {
+  color: #fff;
+  background: #1c1b1eb3;
+  border-color: #fff2;
+}
+/* Chevron control, fluid native details expansion and warm layered backdrop. */
+.skill summary i {
+  color: inherit;
+}
+html:root[data-theme][data-theme] .skills .skill summary i::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  width: 12px;
+  height: 12px;
+  background: transparent !important;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transform-origin: 50% 50%;
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+html:root[data-theme][data-theme] .skills .skill[open] summary i::before {
+  transform: translateY(5px) rotate(225deg);
+}
+html:root[data-theme][data-theme] .skills .skill summary i::after {
+  display: none;
+}
+@supports (interpolate-size: allow-keywords) {
+  .skills .skill {
+    interpolate-size: allow-keywords;
+  }
+  .skills .skill::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size 0.38s cubic-bezier(0.22, 0.61, 0.36, 1),
+      opacity 0.28s ease,
+      content-visibility 0.38s allow-discrete;
+  }
+  .skills .skill[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+html[data-theme='original'] .intro-story.is-pinned.has-skills .intro-stage::after {
+  background:
+    linear-gradient(
+      115deg,
+      rgba(30, 21, 25, calc(var(--skills-darkness, 0) * 0.94)),
+      rgba(64, 28, 26, calc(var(--skills-darkness, 0) * 0.88)) 57%,
+      rgba(49, 25, 24, calc(var(--skills-darkness, 0) * 0.91))
+    ),
+    linear-gradient(105deg, rgba(80, 19, 5, 0.08), rgba(80, 19, 5, 0.36));
+}
+html[data-theme='paperred'] .intro-story.is-pinned.has-skills .intro-stage::after {
+  background:
+    linear-gradient(
+      115deg,
+      rgba(37, 29, 27, calc(var(--skills-darkness, 0) * 0.95)),
+      rgba(65, 42, 33, calc(var(--skills-darkness, 0) * 0.9)) 57%,
+      rgba(45, 32, 28, calc(var(--skills-darkness, 0) * 0.94))
+    ),
+    linear-gradient(120deg, rgba(173, 122, 73, 0.025), rgba(173, 122, 73, 0.1));
+}
+html:root[data-theme='original'] .intro-story:not(.is-pinned) .skills {
+  background: linear-gradient(115deg, #2a1d20, #5b332c 60%, #442923);
+}
+html:root[data-theme='paperred'] .intro-story:not(.is-pinned) .skills {
+  background: linear-gradient(115deg, #302724, #553e32 60%, #3b2d28);
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills .skill::details-content,
+  .skills .skill summary i::before {
+    transition: none !important;
+  }
+}
+/* Skills shares the original transparent chapter backdrop, with matching palette. */
+html:root[data-theme][data-theme='original'] .intro-story:is(.is-pinned, :not(.is-pinned)) .skills {
+  background: transparent;
+  color: #fff5e7;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story:is(.is-pinned, :not(.is-pinned)) .skills {
+  background: transparent;
+  color: #26211d;
+}
+html:root[data-theme][data-theme='original']
+  .intro-story:is(.is-pinned, :not(.is-pinned))
+  .skills
+  h2
+  span,
+html:root[data-theme][data-theme='original']
+  .intro-story:is(.is-pinned, :not(.is-pinned))
+  .skills
+  summary
+  > span {
+  color: #ffd0a0;
+}
+html:root[data-theme][data-theme='paperred']
+  .intro-story:is(.is-pinned, :not(.is-pinned))
+  .skills
+  h2
+  span,
+html:root[data-theme][data-theme='paperred']
+  .intro-story:is(.is-pinned, :not(.is-pinned))
+  .skills
+  summary
+  > span {
+  color: #b23f25;
+}
+html:root[data-theme][data-theme='original']
+  .intro-story:is(.is-pinned, :not(.is-pinned))
+  .skills
+  .skills-heading
+  p,
+html:root[data-theme][data-theme='original']
+  .intro-story:is(.is-pinned, :not(.is-pinned))
+  .skills
+  .skill-body {
+  color: #fffaf2;
+}
+html:root[data-theme][data-theme='paperred']
+  .intro-story:is(.is-pinned, :not(.is-pinned))
+  .skills
+  .skills-heading
+  p,
+html:root[data-theme][data-theme='paperred']
+  .intro-story:is(.is-pinned, :not(.is-pinned))
+  .skills
+  .skill-body {
+  color: #49392e;
+}
+html:root[data-theme][data-theme='original']
+  .intro-story:is(.is-pinned, :not(.is-pinned))
+  .skills
+  .skill {
+  border-color: #fff5e73b;
+}
+html:root[data-theme][data-theme='paperred']
+  .intro-story:is(.is-pinned, :not(.is-pinned))
+  .skills
+  .skill {
+  border-color: #26211d36;
+}
+html:root[data-theme][data-theme='paperred']
+  .intro-story:is(.is-pinned, :not(.is-pinned))
+  .skills
+  .skill-list {
+  border-top-color: transparent;
+}
+/* Swarm finale: delete and reconstruct without shifting the shared backdrop. */
+html.intro-full-story body {
+  padding-bottom: 0;
+}
+.intro-story.is-pinned.has-contact {
+  height: 560svh;
+}
+.intro-story.is-pinned.has-contact .skills .section-meta {
+  opacity: calc(var(--skills-title) * var(--swarm-meta-keep, 1));
+  transform: translateY(calc((1 - var(--skills-title)) * 30px));
+}
+.intro-story.is-pinned.has-contact .skills .skills-heading.reveal {
+  opacity: calc(var(--skills-title) * var(--swarm-heading-keep, 1));
+  transform: translateY(calc((1 - var(--skills-title)) * 60px));
+}
+.intro-story.is-pinned.has-contact .skills .skill-list::before {
+  opacity: calc(0.3 * var(--swarm-row-1-keep, 1));
+}
+.intro-story.is-pinned.has-contact .skills .skill.reveal {
+  --swarm-keep: var(--swarm-row-1-keep, 1);
+  opacity: calc(var(--skill-step) * var(--swarm-keep));
+}
+.intro-story.is-pinned.has-contact .skills .skill.reveal:nth-of-type(2) {
+  --swarm-keep: var(--swarm-row-2-keep, 1);
+}
+.intro-story.is-pinned.has-contact .skills .skill.reveal:nth-of-type(3) {
+  --swarm-keep: var(--swarm-row-3-keep, 1);
+}
+html:root[data-theme] .intro-story.is-pinned .contact-swarm {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  height: 100%;
+  min-height: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--frame-top) + 17px) 5.3% calc(var(--frame-bottom) + 17px);
+  pointer-events: none;
+  overflow: hidden;
+}
+html:root[data-theme] .intro-story.is-pinned .contact-swarm.is-ready {
+  pointer-events: auto;
+}
+html:root[data-theme][data-theme='original'] .intro-story .contact-swarm {
+  background: transparent;
+  color: #fff5e7;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story .contact-swarm {
+  background: transparent;
+  color: #26211d;
+}
+html:root[data-theme][data-theme='original'] .intro-story .contact-swarm h2 span {
+  color: #ffd0a0;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story .contact-swarm h2 span {
+  color: #b23f25;
+}
+html:root[data-theme][data-theme='original'] .intro-story .contact-swarm .contact-main p {
+  color: #fffaf2;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story .contact-swarm .contact-main p {
+  color: #49392e;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story .contact-swarm .contact-button {
+  background: #26211d;
+  color: #fff;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story .contact-swarm .contact-button:hover {
+  background: #b23f25;
+}
+html:root[data-theme][data-theme='paperred'] .intro-story .contact-swarm .contact-footer {
+  border-color: #26211d35;
+}
+.intro-story.is-pinned .contact-swarm .section-meta {
+  margin-bottom: 0;
+  border-top-color: transparent;
+  position: relative;
+}
+.intro-story.is-pinned .contact-swarm .section-meta::before,
+.intro-story.is-pinned .contact-swarm .contact-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+  transform: scaleX(var(--swarm-meta-border, 0));
+  transform-origin: left;
+}
+.intro-story.is-pinned .contact-swarm .section-meta > span {
+  opacity: var(--swarm-meta-text, 0);
+}
+.intro-story.is-pinned .contact-swarm .contact-main.reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  margin: auto 0;
+  padding: clamp(12px, 2.6vh, 32px) 0;
+}
+.intro-story.is-pinned .contact-swarm .contact-main p {
+  margin: 0 0 18px;
+}
+.intro-story.is-pinned .contact-swarm h2 {
+  font-size: clamp(70px, min(12vw, 16.5vh), 180px);
+  line-height: 0.85;
+  letter-spacing: -0.075em;
+}
+.intro-story.is-pinned .contact-swarm .contact-button {
+  margin-top: 30px;
+  opacity: var(--swarm-button-visible, 0);
+  clip-path: inset(0 calc((1 - var(--swarm-button-draw, 0)) * 100%) 0 0);
+  transform: none;
+  transition: background 0.2s;
+}
+.intro-story.is-pinned .contact-swarm .contact-button:hover {
+  transform: translateY(-3px);
+  transition:
+    transform 0.22s,
+    background 0.2s;
+}
+.intro-story.is-pinned .contact-swarm .contact-footer {
+  position: relative;
+  border-top-color: transparent;
+  padding: 18px 0 0;
+}
+.intro-story.is-pinned .contact-swarm .contact-footer::before {
+  transform: scaleX(var(--swarm-footer-border, 0));
+}
+.intro-story.is-pinned .contact-swarm .contact-footer > * {
+  opacity: var(--swarm-footer-text, 0);
+}
+.contact-swarm .swarm-char {
+  color: inherit !important;
+  visibility: visible;
+  position: relative;
+}
+.intro-story.is-pinned .contact-swarm.swarm-typing .swarm-char:not(.is-built) {
+  visibility: hidden;
+}
+.intro-story.is-pinned .contact-swarm.swarm-typing .swarm-char.swarm-caret::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 0.11em;
+  width: max(1px, 0.028em);
+  height: 0.72em;
+  background: currentColor;
+}
+.swarm-overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+}
+.intro-story.is-pinned.has-contact .swarm-overlay {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .swarm-overlay {
+    display: none !important;
+  }
+  .contact-swarm .swarm-char {
+    visibility: visible !important;
+  }
+}
+/* Keep character spacing and the editor caret aligned during reconstruction. */
+.intro-story.is-pinned .contact-swarm .contact-footer {
+  border-top-color: transparent !important;
+}
+.contact-swarm h2 .swarm-char {
+  display: inline-block;
+  white-space: pre;
+  line-height: 0.85;
+  vertical-align: baseline;
+  letter-spacing: -0.045em;
+}
+.contact-swarm .contact-button {
+  display: inline-block;
+  white-space: nowrap;
+}
+.contact-swarm .contact-button .swarm-char {
+  white-space: pre;
+}
+.intro-story.is-pinned .contact-swarm h2 .swarm-char.swarm-caret::after {
+  top: 0.065em;
+  height: 0.73em;
+  left: calc(100% + 0.035em);
+}
+
+/* Prevent a one-frame flash of Contact before the swarm initializes. */
+.intro-story.is-pinned .contact-swarm:not(.swarm-typing) {
+  visibility: hidden;
+}

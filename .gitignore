@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+node_modules/
+.vscode/
+v2-safe/
+v3-safe/
+v4-safe/
+v5-final/
